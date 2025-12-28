@@ -12,8 +12,11 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB
-connectDB();
+// Connect to MongoDB (await so we know whether DB is available before or during startup)
+const dbConnection = await connectDB();
+if (!dbConnection) {
+  console.warn('⚠️  Database connection failed — continuing without DB.');
+}
 
 // Middleware
 app.use(cors({

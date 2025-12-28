@@ -16,12 +16,16 @@ export const connectDB = async () => {
 
     console.log(`✅ MongoDB Connected: ${connection.connection.host}`);
     console.log(`📚 Database: ${connection.connection.name}`);
-    
+
     return connection;
   } catch (error) {
     console.error('❌ MongoDB Connection Error:', error.message);
+    console.error(error);
     console.error('Please ensure MongoDB is running or check your MONGODB_URI');
-    process.exit(1);
+    console.error('If using MongoDB Atlas, confirm your cluster allows connections from this IP and your connection string is correct.');
+    // Don't exit the process here — allow the server to run (with DB unavailable) so the developer
+    // can fix environment issues without the whole app crashing. Return null to indicate failure.
+    return null;
   }
 };
 
